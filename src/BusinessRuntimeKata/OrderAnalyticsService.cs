@@ -13,7 +13,8 @@ namespace BusinessRuntimeKata
         
         public int GetCustomerNameLength(Customer? customer)
         {
-            
+            if (customer is null || string.IsNullOrEmpty(customer.Name))
+                return 0;
             return customer.Name.Length;
         }
 

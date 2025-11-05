@@ -29,8 +29,9 @@ namespace BusinessRuntimeKata
        
         public double CalculateAverageOrderValue(int totalAmount, int orderCount)
         {
-           
-            return totalAmount / orderCount;
+            if (orderCount == 0)
+                return double.NaN;
+            return (double)totalAmount / orderCount;
         }
 
         // ROUND 4: 市场报告拉取

@@ -21,7 +21,8 @@ namespace BusinessRuntimeKata
        
         public Product GetItemByIndex(Product[] products, int index)
         {
-           
+            Guards.NotNull(products, nameof(products));
+            Guards.InRange(index, 0, products.Length - 1, nameof(index));
             return products[index];
         }
 

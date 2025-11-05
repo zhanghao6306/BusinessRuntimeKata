@@ -37,12 +37,8 @@ namespace BusinessRuntimeKata
         // ROUND 4: 市场报告拉取
         public async Task<string> FetchMarketReportAsync(IReportClient client, string region, TimeSpan timeout)
         {
-           
-            using var cts = new CancellationTokenSource();
-            var t = client.GetReportAsync(region, cts.Token);
-            if (timeout.TotalMilliseconds < 10)
-                cts.Cancel();
-            return await t;
+            var reportTask = client.GetReportAsync(region, CancellationToken.None);
+            return await TimeoutHelper.WithTimeout(reportTask, timeout);
         }
 
         // ROUND 5: 并行处理批次订单（竞争条件）
